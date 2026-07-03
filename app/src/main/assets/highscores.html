@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>High Scores</title>
+    <link rel="stylesheet" href="app.css">
+    <link rel="stylesheet" href="highscores.css">
+</head>
+<body>
+<h1 class="sound">Sound</h1>
+<div class="toggle-container" id="toggleButton">
+    <div class="text-left">ON</div>
+    <div class="text-left">OFF</div>
+    <div class="circle"></div>
+</div>
+<div class="container">
+    <div id="highScores" class="flex-center flex-column">
+
+        <h1 id="finalScore">High Scores</h1>
+
+        <ul id="highScoresList"></ul>
+
+        <button id="resetBtn" onclick="clearScores()">Reset Leaderboard</button>
+        <a class="btn" href="index.html" >Go Home</a>
+    </div>
+</div>
+
+<script src="highscores.js"></script>
+<script src="audio-toggle.js"></script>
+</body>
+</html>
