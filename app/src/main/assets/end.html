@@ -20,14 +20,19 @@
 <div class="container">
     <div id="end" class="flex-center flex-column">
 
-        <h1 id="finalScore">0</h1>
+        <h1>🏆</h1>
+
+        <h2 id="finalScore">0 Points</h2>
+
+        <h3 id="correctText"></h3>
+        <h3 id="missedText"></h3>
 
         <form onsubmit="saveHighScore(event)">
             <input
                     type="text"
                     name="username"
                     id="username"
-                    placeholder="username"
+                    placeholder="Enter your name"
                     autocomplete="off"
             >
 
@@ -36,34 +41,61 @@
                     class="btn"
                     id="saveScoreBtn"
                     disabled>
-                Save
+                💾 Save Score
             </button>
         </form>
 
+        <button
+                id="reviewBtn"
+                class="btn">
+            🎓 Coach's Review
+        </button>
         <!-- IMPORTANT: no leading slash -->
-     <!--   <button id="shareBtn" class="btn">Share Your Score 🚀</button> -->
-        <button id="shareBtn" class="btn" onclick="shareGame()">Share</button>
-        <!-- SHARE MODAL POPUP --->
-  <!--      <div id="shareModal" class="share-modal">
-            <div class="share-modal-content">
-                <h2>Share Your Score!</h2>
-                <div class="share-buttons">
-                    <button id="wa"><img src="icons/whatsapp.png" alt="WhatsApp"> WhatsApp</button>
-                    <button id="fb"><img src="icons/facebook.png" alt="Facebook"> Facebook</button>
-                    <button id="tw"><img src="icons/twitter.png" alt="X / Twitter"> X / Twitter</button>
-                    <button id="ln"><img src="icons/linkedin.png" alt="LinkedIn"> LinkedIn</button>
-                    <button id="cp"><img src="icons/copy.png" alt="Copy Link"> Copy Link</button>
-                </div>
-                <button id="closeModal" class="btn">Close</button>
-            </div>
-         </div>   -->
+        <!--   <button id="shareBtn" class="btn">Share Your Score 🚀</button> -->
+        <button id="shareBtn" class="btn" onclick="shareGame()">📤 Share</button>
 
-        <a href="game.html" class="btn">Play Again</a>
-        <a href="index.html" class="btn">Go Home</a>
+        <a href="game.html" class="btn">🎮 Challenge Again</a>
+        <a href="index.html" class="btn">🏠 Go Home</a>
 
     </div>
 </div>
 
+<!-- ========================= -->
+<!-- Coach Review Popup -->
+<!-- ========================= -->
+
+<div id="reviewPopup" class="popup-overlay">
+
+    <div class="popup-box">
+
+        <h1>🎓</h1>
+
+        <h2>Unlock Coach's Review</h2>
+
+        <p>
+            Watch a short ad to unlock a detailed review
+            of the questions you missed.
+        </p>
+
+        <div class="popup-buttons">
+
+            <button
+                    class="btn popup-cancel"
+                    id="cancelReview">
+                Cancel
+            </button>
+
+            <button
+                    class="btn popup-watch"
+                    id="watchReview">
+                ▶ Watch Ad
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
 
 <script src="end.js"></script>
 <script src="audio-toggle.js"></script>

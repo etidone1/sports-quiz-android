@@ -1,6 +1,8 @@
 package com.agnesstudio.sportsquiz
 
-
+import com.google.android.gms.ads.rewarded.RewardedAd
+import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
+import com.google.android.gms.ads.rewarded.RewardItem
 import com.google.android.gms.ads.MobileAds
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.AdView
@@ -52,6 +54,13 @@ class WebAppInterface(private val activity: MainActivity) {
             activity.showInterstitial()
         }
     }
+
+    @JavascriptInterface
+    fun showRewardedAd() {
+        activity.runOnUiThread {
+            activity.showRewardedAd()
+        }
+    }
 }
 
 // ===============================
@@ -62,8 +71,8 @@ class MainActivity : AppCompatActivity() {
     private var mediaPlayer: MediaPlayer? = null
     private lateinit var webView: WebView
     private lateinit var adView: AdView
-
     private var interstitialAd: InterstitialAd? = null
+    private var rewardedAd: RewardedAd? = null
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -95,6 +104,9 @@ class MainActivity : AppCompatActivity() {
 
          // Load the interstitial
            loadInterstitial()
+
+        // Load the rewarded ad
+        loadRewardedAd()
 
         val settings = webView.settings
         settings.javaScriptEnabled = true
@@ -149,6 +161,31 @@ class MainActivity : AppCompatActivity() {
         )
     }
 
+
+    // 👇👇👇 PUT THE NEW FUNCTION HERE
+    private fun loadRewardedAd() {
+
+        val adRequest = AdRequest.Builder().build()
+
+        RewardedAd.load(
+            this,
+            "ca-app-pub-3940256099942544/5224354917",
+            adRequest,
+            object : RewardedAdLoadCallback() {
+
+                override fun onAdLoaded(ad: RewardedAd) {
+                    rewardedAd = ad
+                }
+
+                override fun onAdFailedToLoad(error: LoadAdError) {
+                    rewardedAd = null
+                }
+
+            }
+        )
+    }
+
+
     fun showInterstitial() {
 
         if (interstitialAd != null) {
@@ -185,6 +222,50 @@ class MainActivity : AppCompatActivity() {
             webView.loadUrl("file:///android_asset/end.html")
 
             loadInterstitial()
+        }
+    }
+
+    fun showRewardedAd() {
+
+        if (rewardedAd != null) {
+
+            rewardedAd?.fullScreenContentCallback =
+                object : FullScreenContentCallback() {
+
+                    override fun onAdDismissedFullScreenContent() {
+
+                        rewardedAd = null
+
+                        // Load the next rewarded ad
+                        loadRewardedAd()
+                    }
+
+                    override fun onAdFailedToShowFullScreenContent(
+                        adError: com.google.android.gms.ads.AdError
+                    ) {
+
+                        rewardedAd = null
+
+                        loadRewardedAd()
+
+                        // If ad fails, still open the review page
+                        webView.loadUrl("file:///android_asset/review.html")
+                    }
+                }
+
+            rewardedAd?.show(this) { rewardItem: RewardItem ->
+
+                // User earned the reward
+                webView.loadUrl("file:///android_asset/review.html")
+
+            }
+
+        } else {
+
+            // No rewarded ad available
+            webView.loadUrl("file:///android_asset/review.html")
+
+            loadRewardedAd()
         }
     }
 

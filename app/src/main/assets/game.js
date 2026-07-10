@@ -53,6 +53,11 @@ let availableQuestions = [];
 let questions = [];
 
 // =======================
+// MISSED QUESTIONS
+// =======================
+let missedQuestions = [];
+
+// =======================
 // CONSTANTS
 // =======================
 const CORRECT_BONUS = 10;
@@ -110,6 +115,7 @@ function startGame() {
 
     questionCounter = 0;
     score = 0;
+    missedQuestions = [];
     availableQuestions = [...questions];
 
     loader.classList.add("hidden");
@@ -127,6 +133,11 @@ function getNewQuestion() {
     if (availableQuestions.length === 0 || questionCounter >= MAX_QUESTIONS) {
 
         localStorage.setItem("mostRecentScore", score);
+
+        localStorage.setItem(
+            "missedQuestions",
+            JSON.stringify(missedQuestions)
+        );
 
         // Running inside Android app?
         if (window.Android && typeof Android.showInterstitial === "function") {
@@ -181,8 +192,20 @@ choices.forEach(choice => {
             incrementScore(CORRECT_BONUS);
             playSound(window.correctSound);
         } else {
-            playSound(window.wrongSound);
-        }
+
+              playSound(window.wrongSound);
+
+              missedQuestions.push({
+
+                  question: currentQuestion.question,
+
+                  yourAnswer: currentQuestion["choice" + selectedAnswer],
+
+                  correctAnswer: currentQuestion["choice" + currentQuestion.answer]
+
+              });
+
+          }
 
         selectedChoice.parentElement.classList.add(classToApply);
 
